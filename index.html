@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İyi ki Doğdun Gizem 🤍</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  overflow:hidden;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#ffd6e7,#e6d5ff,#d6f3ff);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.ekran{
+  display:none;
+  width:90%;
+  max-width:520px;
+  padding:35px 25px;
+  background:rgba(255,255,255,.85);
+  border-radius:30px;
+  box-shadow:0 15px 45px rgba(0,0,0,.15);
+  animation:acil .6s ease;
+}
+
+.aktif{display:block}
+
+h1{
+  color:#b84d78;
+  font-size:38px;
+}
+
+p{
+  color:#633b55;
+  font-size:19px;
+  line-height:1.6;
+}
+
+button{
+  border:0;
+  border-radius:30px;
+  padding:15px 28px;
+  margin-top:15px;
+  font-size:18px;
+  background:#fff;
+  color:#b84d78;
+  box-shadow:0 5px 15px rgba(0,0,0,.12);
+  cursor:pointer;
+}
+
+.tavsan{
+  font-size:65px;
+  animation:ziplama 2s infinite ease-in-out;
+}
+
+.kalp{
+  position:fixed;
+  font-size:25px;
+  animation:dus 5s linear forwards;
+}
+
+@keyframes acil{
+  from{opacity:0;transform:scale(.8)}
+  to{opacity:1;transform:scale(1)}
+}
+
+@keyframes ziplama{
+  50%{transform:translateY(-15px)}
+}
+
+@keyframes dus{
+  from{transform:translateY(-50px);opacity:1}
+  to{transform:translateY(110vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div id="ekran1" class="ekran aktif">
+  <div class="tavsan">🐰</div>
+  <h1>İyi ki Doğdun! 🎂</h1>
+  <p>Senin için küçük bir sürpriz hazırladım. 🤍</p>
+  <button onclick="gec(2)">Başla 💕</button>
+</div>
+
+<div id="ekran2" class="ekran">
+  <div class="tavsan">🐇</div>
+  <h1>Bugün Senin Günün! ✨</h1>
+  <p>
+    Yeni yaşın sana bolca mutluluk,<br>
+    güzel anılar ve yüzünü güldüren<br>
+    nice güzel günler getirsin. 🤍
+  </p>
+  <button onclick="gec(3)">Devam Et 💗</button>
+</div>
+
+<div id="ekran3" class="ekran">
+  <div style="font-size:60px">💌</div>
+  <h1>Gizem 🤍</h1>
+  <p>
+    İyi ki doğdun.<br>
+    Umarım bugün yüzündeki gülümseme<br>
+    hiç eksilmez. 🎂💕
+  </p>
+  <button onclick="gec(4)">Sürprizi Aç 🎁</button>
+</div>
+
+<div id="ekran4" class="ekran">
+  <div style="font-size:70px">🎂🎁🤍</div>
+  <h1>İyi ki Varsın! 🥳</h1>
+  <p>
+    Doğum günün kutlu olsun Gizem! 💕<br>
+    Nice güzel yaşlara! 🐰✨
+  </p>
+  <div style="font-size:45px">🐰 🤍 🐰</div>
+</div>
+
+<script>
+function gec(sayi){
+  document.querySelectorAll(".ekran").forEach(e=>{
+    e.classList.remove("aktif");
+  });
+
+  document.getElementById("ekran"+sayi).classList.add("aktif");
+
+  for(let i=0;i<12;i++){
+    let kalp=document.createElement("div");
+    kalp.className="kalp";
+    kalp.innerHTML=["🤍","💕","💗","💖"][Math.floor(Math.random()*4)];
+    kalp.style.left=Math.random()*100+"vw";
+    kalp.style.animationDelay=Math.random()*2+"s";
+    document.body.appendChild(kalp);
+
+    setTimeout(()=>kalp.remove(),6000);
+  }
+}
+</script>
+
+</body>
+</html>
